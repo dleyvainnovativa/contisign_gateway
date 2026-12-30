@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WiX v4 MSI definition for the ContiSign Agent Windows Service.
+  Build:
+    dotnet publish ..\ContiSign.Agent\ContiSign.Agent.csproj -c Release -o publish
+    wix build ContiSign.Agent.wxs -d PublishDir=publish -o ContiSign.Agent.msi
+  The ServerUrl / EnrollmentCode are set post-install (edit appsettings.json or
+  run install-service.ps1), or pass them as MSI properties in a custom action.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="ContiSign Gateway Agent"
+           Manufacturer="ContiSign"
+           Version="0.1.0"
+           UpgradeCode="8f1b1d2e-7a44-4c2a-9b61-6a3d9e2f0a10"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="Ya existe una versión más reciente del agente." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="ContiSign\Agent">
+
+        <Component Id="AgentExe" Guid="*">
+          <File Id="AgentExeFile" Source="$(PublishDir)\ContiSign.Agent.exe" KeyPath="yes" />
+
+          <!-- Install + control the Windows Service with auto-restart recovery. -->
+          <ServiceInstall Id="AgentServiceInstall"
+                          Name="ContiSign.Agent"
+                          DisplayName="ContiSign Gateway Agent"
+                          Description="Detecta y registra documentos PDF en ContiSign a través del servidor central."
+                          Type="ownProcess"
+                          Start="auto"
+                          Account="LocalSystem"
+                          ErrorControl="normal">
+            <ServiceConfig OnInstall="yes" OnReinstall="yes" DelayedAutoStart="yes" />
+            <util:ServiceConfig xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util"
+                                FirstFailureActionType="restart"
+                                SecondFailureActionType="restart"
+                                ThirdFailureActionType="restart"
+                                RestartServiceDelayInSeconds="5"
+                                ResetPeriodInDays="1" />
+          </ServiceInstall>
+          <ServiceControl Id="AgentServiceControl"
+                          Name="ContiSign.Agent"
+                          Start="install"
+                          Stop="both"
+                          Remove="uninstall"
+                          Wait="yes" />
+        </Component>
+
+        <Component Id="AgentConfig" Guid="*">
+          <File Id="AppSettings" Source="$(PublishDir)\appsettings.json" KeyPath="yes" />
+        </Component>
+
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="ContiSign Agent" Level="1">
+      <ComponentRef Id="AgentExe" />
+      <ComponentRef Id="AgentConfig" />
+    </Feature>
+  </Package>
+</Wix>
