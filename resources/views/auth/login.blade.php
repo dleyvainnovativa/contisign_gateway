@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iniciar sesión · ContiSign Gateway</title>
     <link rel="stylesheet" href="{{ asset('css/contisign.css') }}">
+    {{-- FontAwesome 6 (free). For air-gapped on-prem, self-host and swap this href. --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body style="display:grid;place-items:center;min-height:100vh;padding:20px">
-<div class="card pad" style="width:min(400px,100%);box-shadow:0 20px 70px #152e3022">
+<div class="card pad" style="width:min(400px,100%);box-shadow:0 20px 70px #14346a22">
     <div class="brand" style="color:var(--ink);margin-bottom:18px">
-        <span class="mark"><b>↗</b></span>
-        <span><strong style="color:var(--ink);font-family:Space,sans-serif">contisign<span style="color:var(--green)">.</span></strong>
+        <span class="mark"><i class="fa-solid fa-power-off"></i></span>
+        <span><strong style="color:var(--ink);font-family:Space,sans-serif">contisign<span style="color:var(--mint)">.</span></strong>
         <small style="color:var(--muted)">Gateway documental</small></span>
     </div>
 

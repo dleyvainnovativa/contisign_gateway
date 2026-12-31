@@ -26,7 +26,7 @@
             <tbody>
             @forelse ($documents as $doc)
                 <tr>
-                    <td><div class="filename"><span class="file-ico">PDF</span><span>{{ $doc->original_filename }}</span></div></td>
+                    <td><div class="filename"><span class="file-ico"><i class="fa-regular fa-file-pdf"></i></span><span>{{ $doc->original_filename }}</span></div></td>
                     <td>{{ $doc->agent?->name ?? '—' }}</td>
                     <td>{{ $doc->created_at->format('d M H:i') }}</td>
                     <td><span class="pill {{ $doc->status->pillClass() }}">{{ $doc->status->label() }}</span></td>

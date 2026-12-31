@@ -6,12 +6,15 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'ContiSign Gateway')</title>
     <link rel="stylesheet" href="{{ asset('css/contisign.css') }}">
+    {{-- FontAwesome 6 (free). For air-gapped on-prem, self-host and swap this href. --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 </head>
 <body class="@yield('bodyClass', 'admin')">
 <div class="shell">
     <aside class="sidebar" id="sidebar">
         <a class="brand" href="{{ auth()->user()?->isStaff() ? route('admin.dashboard') : route('portal.dashboard') }}">
-            <span class="mark"><b>↗</b></span>
+            <span class="mark"><i class="fa-solid fa-power-off"></i></span>
             <span><strong>contisign<span style="color:var(--mint)">.</span></strong><small>Gateway documental</small></span>
         </a>
 
@@ -30,7 +33,7 @@
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="btn" type="submit" title="Cerrar sesión" style="padding:7px 9px">Salir</button>
+                    <button class="btn" type="submit" title="Cerrar sesión" style="padding:7px 10px"><i class="fa-solid fa-right-from-bracket"></i></button>
                 </form>
             </div>
         </div>
@@ -39,7 +42,7 @@
 
     <main class="main">
         <header class="topbar">
-            <button id="menu" class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+            <button id="menu" class="mobile-toggle" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
             <div class="breadcrumbs">
                 <span class="crumb-parent">Gateway</span>
                 <span class="crumb-parent">/</span>
@@ -54,7 +57,7 @@
         <div class="content">
             @if (session('status'))
                 <div class="client-banner" role="status">
-                    <div class="client-status"><span class="check">✓</span><b>{{ session('status') }}</b></div>
+                    <div class="client-status"><span class="check"><i class="fa-solid fa-check"></i></span><b>{{ session('status') }}</b></div>
                 </div>
             @endif
             @if ($errors->any())

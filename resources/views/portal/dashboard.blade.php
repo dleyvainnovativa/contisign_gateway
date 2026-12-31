@@ -20,15 +20,15 @@
     </div>
 
     <div class="client-banner">
-        <div class="client-status"><span class="check">✓</span><b>El registro de documentos está activo.</b></div>
+        <div class="client-status"><span class="check"><i class="fa-solid fa-check"></i></span><b>El registro de documentos está activo.</b></div>
         <span class="subtle">Servicio disponible</span>
     </div>
 
     <div class="metrics">
-        <article class="card metric"><div class="label"><span class="mi">▤</span>Recibidos</div><div class="number">{{ number_format($m['received']) }}</div><span class="foot">Total recibido por el servidor</span></article>
-        <article class="card metric ok"><div class="label"><span class="mi">✓</span>Registrados</div><div class="number">{{ number_format($m['registered']) }}</div><span class="foot">Confirmados por ContiSign</span></article>
-        <article class="card metric wait"><div class="label"><span class="mi">◷</span>Pendientes</div><div class="number">{{ number_format($m['pending']) }}</div><span class="foot">En cola o enviando</span></article>
-        <article class="card metric fail"><div class="label"><span class="mi">!</span>Con error</div><div class="number">{{ number_format($m['failed'] + $m['requiresReview']) }}</div><span class="foot">Requieren revisión</span></article>
+        <article class="card metric"><div class="label"><span class="mi"><i class="fa-solid fa-inbox"></i></span>Recibidos</div><div class="number">{{ number_format($m['received']) }}</div><span class="foot">Total recibido por el servidor</span></article>
+        <article class="card metric ok"><div class="label"><span class="mi"><i class="fa-solid fa-circle-check"></i></span>Registrados</div><div class="number">{{ number_format($m['registered']) }}</div><span class="foot">Confirmados por ContiSign</span></article>
+        <article class="card metric wait"><div class="label"><span class="mi"><i class="fa-solid fa-clock"></i></span>Pendientes</div><div class="number">{{ number_format($m['pending']) }}</div><span class="foot">En cola o enviando</span></article>
+        <article class="card metric fail"><div class="label"><span class="mi"><i class="fa-solid fa-triangle-exclamation"></i></span>Con error</div><div class="number">{{ number_format($m['failed'] + $m['requiresReview']) }}</div><span class="foot">Requieren revisión</span></article>
     </div>
 
     <div class="workspace-grid">
@@ -66,7 +66,7 @@
             <div class="ops-list">
                 @forelse ($agents['list'] as $agent)
                     <div class="agent-row">
-                        <span class="ops-icon">▣</span>
+                        <span class="ops-icon"><i class="fa-solid fa-desktop"></i></span>
                         <div><strong>{{ $agent->name }}</strong><small>{{ $agent->last_heartbeat_at?->diffForHumans() ?? 'sin señal' }} · {{ number_format($agent->pending_local_files) }} por recibir</small></div>
                         <span class="pill {{ $agent->status->pillClass() }}">{{ $agent->status->label() }}</span>
                     </div>
@@ -86,7 +86,7 @@
                 <tbody>
                 @forelse ($recent as $doc)
                     <tr>
-                        <td><div class="filename"><span class="file-ico">PDF</span><span>{{ $doc->original_filename }}</span></div></td>
+                        <td><div class="filename"><span class="file-ico"><i class="fa-regular fa-file-pdf"></i></span><span>{{ $doc->original_filename }}</span></div></td>
                         <td>{{ $doc->agent?->name ?? '—' }}</td>
                         <td>{{ $doc->created_at->format('H:i:s') }}</td>
                         <td><span class="pill {{ $doc->status->pillClass() }}">{{ $doc->status->label() }}</span></td>

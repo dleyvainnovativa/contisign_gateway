@@ -27,7 +27,7 @@
         <div class="ops-list">
             @foreach ($document->events as $e)
                 <div class="ops-item">
-                    <span class="ops-icon">→</span>
+                    <span class="ops-icon"><i class="fa-solid fa-arrow-right"></i></span>
                     <div><strong>{{ \App\Enums\DocumentStatus::tryFrom($e->to_status)?->label() ?? $e->to_status }}</strong><small>{{ $e->reason }}</small></div>
                     <span class="subtle">{{ $e->created_at?->format('d M H:i') }}</span>
                 </div>

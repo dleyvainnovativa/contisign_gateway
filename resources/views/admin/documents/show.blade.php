@@ -65,7 +65,7 @@
         <div class="ops-list">
             @foreach ($document->events as $e)
                 <div class="ops-item">
-                    <span class="ops-icon">→</span>
+                    <span class="ops-icon"><i class="fa-solid fa-arrow-right"></i></span>
                     <div><strong>{{ $e->from_status ? "{$e->from_status} → {$e->to_status}" : $e->to_status }}</strong><small>{{ $e->reason }} · {{ $e->actor }}</small></div>
                     <span class="subtle">{{ $e->created_at?->format('d M H:i:s') }}</span>
                 </div>

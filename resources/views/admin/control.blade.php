@@ -17,7 +17,7 @@
 
     <div class="control-grid">
         <article class="card control-card {{ $emergencyStop ? '' : 'alert' }}">
-            <span class="control-ico">⊘</span>
+            <span class="control-ico"><i class="fa-solid fa-circle-stop"></i></span>
             <h3>Paro de emergencia</h3>
             <p>Detiene de inmediato todos los envíos a ContiSign. El trabajo en vuelo se deja terminar.</p>
             @if ($emergencyStop)
@@ -28,7 +28,7 @@
         </article>
 
         <article class="card control-card">
-            <span class="control-ico">Ⅱ</span>
+            <span class="control-ico"><i class="fa-solid fa-pause"></i></span>
             <h3>Procesamiento global</h3>
             <p>Pausa el envío de documentos a ContiSign sin detener la recepción.</p>
             @if ($processing)
@@ -39,7 +39,7 @@
         </article>
 
         <article class="card control-card">
-            <span class="control-ico">↓</span>
+            <span class="control-ico"><i class="fa-solid fa-arrow-down-long"></i></span>
             <h3>Recepción de archivos</h3>
             <p>Controla si el servidor acepta nuevas cargas de los agentes.</p>
             @if ($reception)

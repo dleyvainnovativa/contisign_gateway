@@ -73,6 +73,28 @@ return [
         'retries'         => env('CONTISIGN_RETRIES', 2),
     ],
 
+    /*
+    | Built-in ContiSign EMULATOR (dev/staging only — never production).
+    | When enabled, the app serves a fake ContiSign API under
+    | <APP_URL>/emulator/contisign that speaks the exact request/response
+    | shapes RealContiSignClient expects (signin, uploaddocumentfile,
+    | createUniKey, datatemplate, signs). This lets you run the full
+    | CONTISIGN_DRIVER=real code path end-to-end without touching the live
+    | ContiSign service. Point CONTISIGN_BASE_URL at the emulator:
+    |
+    |   CONTISIGN_DRIVER=real
+    |   CONTISIGN_EMULATOR=true
+    |   CONTISIGN_BASE_URL="${APP_URL}/emulator/contisign"
+    |
+    | Failure injection is driven by markers in the document name (see
+    | docs/emulator.md): EMU_UPLOAD_FAIL, EMU_FAIL, EMU_RETRY, EMU_AMBIG.
+    | The routes refuse to register when app()->isProduction().
+    */
+    'emulator' => [
+        'enabled'    => env('CONTISIGN_EMULATOR', false),
+        'latency_ms' => env('CONTISIGN_EMULATOR_LATENCY', 0),
+    ],
+
     // ContiSign accepts image/PDF up to 15 MB per uploaded file.
     'annex' => [
         'max_size_kb' => env('CONTISIGN_ANNEX_MAX_KB', 15360),

@@ -6,6 +6,7 @@ use App\Contracts\ContiSignClient;
 use App\Services\Contisign\ContisignAuthService;
 use App\Services\Contisign\MockContiSignClient;
 use App\Services\Contisign\RealContiSignClient;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 /*
@@ -30,5 +31,16 @@ class ContiSignServiceProvider extends ServiceProvider
                 default => new MockContiSignClient(),
             };
         });
+    }
+
+    public function boot(): void
+    {
+        // Built-in ContiSign emulator (dev/staging only). Never in production,
+        // even if the flag is accidentally left on.
+        if (config('contisign.emulator.enabled') && ! $this->app->isProduction()) {
+            Route::middleware('api')
+                ->prefix('emulator/contisign')
+                ->group(base_path('routes/emulator.php'));
+        }
     }
 }

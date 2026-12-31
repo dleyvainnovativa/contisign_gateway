@@ -28,22 +28,22 @@
 
     <div class="metrics">
         <article class="card metric">
-            <div class="label"><span class="mi">▤</span>Documentos recibidos</div>
+            <div class="label"><span class="mi"><i class="fa-solid fa-inbox"></i></span>Documentos recibidos</div>
             <div class="number">{{ number_format($m['received']) }}</div>
             <span class="foot">Total recibido por el servidor</span>
         </article>
         <article class="card metric ok">
-            <div class="label"><span class="mi">✓</span>Registrados</div>
+            <div class="label"><span class="mi"><i class="fa-solid fa-circle-check"></i></span>Registrados</div>
             <div class="number">{{ number_format($m['registered']) }}</div>
             <span class="foot">Confirmados por ContiSign</span>
         </article>
         <article class="card metric wait">
-            <div class="label"><span class="mi">◷</span>Pendientes y en proceso</div>
+            <div class="label"><span class="mi"><i class="fa-solid fa-clock"></i></span>Pendientes y en proceso</div>
             <div class="number">{{ number_format($m['pending']) }}</div>
             <span class="foot">En cola o enviando</span>
         </article>
         <article class="card metric fail">
-            <div class="label"><span class="mi">!</span>Con error / revisión</div>
+            <div class="label"><span class="mi"><i class="fa-solid fa-triangle-exclamation"></i></span>Con error / revisión</div>
             <div class="number">{{ number_format($m['failed'] + $m['requiresReview']) }}</div>
             <span class="foot">{{ number_format($m['requiresReview']) }} requieren revisión</span>
         </article>
@@ -108,7 +108,7 @@
             <div class="ops-list">
                 @forelse ($agents['list']->take(5) as $agent)
                     <div class="ops-item">
-                        <span class="ops-icon">▣</span>
+                        <span class="ops-icon"><i class="fa-solid fa-desktop"></i></span>
                         <div>
                             <strong>{{ $agent->name }}</strong>
                             <small>{{ $agent->client?->name }} · {{ $agent->last_heartbeat_at?->diffForHumans() ?? 'sin señal' }}</small>
@@ -133,7 +133,7 @@
                 <tbody>
                 @forelse ($recent as $doc)
                     <tr>
-                        <td><div class="filename"><span class="file-ico">PDF</span><span>{{ $doc->original_filename }}<span class="row-sub">{{ \Illuminate\Support\Str::limit($doc->uuid, 13, '') }}</span></span></div></td>
+                        <td><div class="filename"><span class="file-ico"><i class="fa-regular fa-file-pdf"></i></span><span>{{ $doc->original_filename }}<span class="row-sub">{{ \Illuminate\Support\Str::limit($doc->uuid, 13, '') }}</span></span></div></td>
                         <td>{{ $doc->client?->name }}</td>
                         <td>{{ $doc->agent?->name ?? '—' }}</td>
                         <td>{{ $doc->created_at->format('H:i:s') }}</td>

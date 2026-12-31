@@ -35,7 +35,7 @@
             <tbody>
             @forelse ($documents as $doc)
                 <tr>
-                    <td><div class="filename"><span class="file-ico">PDF</span><span>{{ $doc->original_filename }}<span class="row-sub">{{ \Illuminate\Support\Str::limit($doc->uuid, 18, '') }}</span></span></div></td>
+                    <td><div class="filename"><span class="file-ico"><i class="fa-regular fa-file-pdf"></i></span><span>{{ $doc->original_filename }}<span class="row-sub">{{ \Illuminate\Support\Str::limit($doc->uuid, 18, '') }}</span></span></div></td>
                     <td>{{ $doc->client?->name }}</td>
                     <td>{{ $doc->agent?->name ?? '—' }}</td>
                     <td>{{ $doc->created_at->format('d M H:i') }}</td>
